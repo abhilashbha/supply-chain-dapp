@@ -1,0 +1,39 @@
+{
+  "_format": "hh3-sol-build-info-1",
+  "id": "solc-0_8_28-7ee04e96e15fdd2c251afd420dde689d3737c22d",
+  "solcVersion": "0.8.28",
+  "solcLongVersion": "0.8.28+commit.7893614a",
+  "userSourceNameMap": {
+    "contracts/SupplyChain.sol": "project/contracts/SupplyChain.sol"
+  },
+  "input": {
+    "language": "Solidity",
+    "settings": {
+      "evmVersion": "cancun",
+      "optimizer": {
+        "enabled": true,
+        "runs": 200
+      },
+      "outputSelection": {
+        "*": {
+          "": [
+            "ast"
+          ],
+          "*": [
+            "abi",
+            "evm.bytecode",
+            "evm.deployedBytecode",
+            "evm.methodIdentifiers",
+            "metadata"
+          ]
+        }
+      },
+      "remappings": []
+    },
+    "sources": {
+      "project/contracts/SupplyChain.sol": {
+        "content": "// SPDX-License-Identifier: MIT\r\npragma solidity ^0.8.20;\r\n\r\ncontract SupplyChain {\r\n    enum Status { Created, InTransit, Delivered }\r\n\r\n    struct Item {\r\n        uint256 id;\r\n        string name;\r\n        address owner;\r\n        Status status;\r\n    }\r\n\r\n    mapping(uint256 => Item) public items;\r\n    uint256 public itemCount;\r\n\r\n    // Function to add a new product to the chain\r\n    function createItem(string memory _name) public {\r\n        itemCount++;\r\n        items[itemCount] = Item(itemCount, _name, msg.sender, Status.Created);\r\n    }\r\n\r\n    // Function to update the shipping status\r\n    function updateStatus(uint256 _id, Status _status) public {\r\n        require(msg.sender == items[_id].owner, \"Only the owner can update status\");\r\n        items[_id].status = _status;\r\n    }\r\n}"
+      }
+    }
+  }
+}
